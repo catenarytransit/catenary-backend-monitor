@@ -23,7 +23,7 @@ the same category spanning 30 seconds are necessary before entering a problem
 state. Successful health checks reset the confirmation window.
 
 - **BACKEND DOWN**: repeated HTTP 5xx responses for at least 30 seconds.
-  Pings the configured Discord user IDs; reminders at most once every 15 minutes.
+  Pings the configured Discord user IDs; reminders at most once every 60 seconds.
 - **HEALTH CHECK INCONCLUSIVE**: repeated transport errors (DNS, TLS, network,
   connection timeouts) or invalid/unexpected health responses for at least 30
   seconds. Does not ping; reminders at most once every hour.

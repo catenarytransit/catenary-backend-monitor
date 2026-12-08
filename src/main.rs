@@ -36,7 +36,7 @@ const PING_USER_IDS: &[&str] = &["204371573799518208"];
 const CHECK_INTERVAL: Duration = Duration::from_secs(10);
 const FAILURE_CONFIRMATION_WINDOW: Duration = Duration::from_secs(30);
 const MIN_CONSECUTIVE_FAILURES: u32 = 3;
-const BACKEND_ALERT_INTERVAL: Duration = Duration::from_secs(15 * 60);
+const BACKEND_ALERT_INTERVAL: Duration = Duration::from_secs(60);
 const PROBE_WARNING_INTERVAL: Duration = Duration::from_secs(60 * 60);
 const REQUEST_TIMEOUT: Duration = Duration::from_secs(8);
 const CONNECT_TIMEOUT: Duration = Duration::from_secs(4);
@@ -313,7 +313,7 @@ fn notification_message(
                      URL: \x60{}\x60\n\
                      Reason: \x60{reason}\x60\n\
                      Confirmed repeated HTTP 5xx responses for at least 30 seconds.\n\
-                     Will remind in 15 minutes if it remains down.",
+                     Will remind in 60 seconds if it remains down.",
                     backend.name, backend.url
                 ),
                 true,
@@ -436,15 +436,19 @@ mod tests {
             None
         );
         assert_eq!(
-            state.observe(&server_error(), start + Duration::from_secs(930)),
+            state.observe(&server_error(), start + Duration::from_secs(89)),
+            None
+        );
+        assert_eq!(
+            state.observe(&server_error(), start + Duration::from_secs(90)),
             Some(Notification::Down)
         );
         assert_eq!(
-            state.observe(&CheckOutcome::Healthy, start + Duration::from_secs(940)),
+            state.observe(&CheckOutcome::Healthy, start + Duration::from_secs(100)),
             Some(Notification::Recovered)
         );
         assert_eq!(
-            state.observe(&CheckOutcome::Healthy, start + Duration::from_secs(950)),
+            state.observe(&CheckOutcome::Healthy, start + Duration::from_secs(110)),
             None
         );
     }
