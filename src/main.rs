@@ -368,7 +368,7 @@ async fn send_webhook(
     };
 
     let payload = json!({
-        "username": "Catenary Backend Monitor",
+        "username": "Arboriste",
         "content": content,
         "allowed_mentions": {
             "parse": [],
